@@ -2,23 +2,49 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 
 const festivals = [
-	["Sandurot Festival", "A Dumaguete celebration of the city's culture and welcoming spirit."],
-	["Buglasan Festival", "A provincial festival celebrating the communities and traditions of Negros Oriental."],
+	{
+		name: "Sandurot Festival",
+		description: "A Dumaguete celebration of the city's culture and welcoming spirit.",
+	},
+	{
+		name: "Buglasan Festival",
+		description: "A provincial festival celebrating the communities and traditions of Negros Oriental.",
+	},
+	{
+		name: "Kabulakan Festival",
+		description: "A floral and cultural celebration rooted in the Flores de Mayo tradition.",
+		image: "/kabulakan-festival.png",
+		imageAlt: "Dancers in colorful floral costumes at Kabulakan Festival",
+	},
+	{
+		name: "Kasadyaan Festival & Pinaskuhan",
+		description: "Holiday and founder's week celebrations in December in Dumaguete City featuring parades, lanterns, and choral competitions.",
+		image: "/kasadyaan-pinaskuhan.png",
+		imageAlt: "Performers parade in colorful costumes at Kasadyaan Festival",
+	},
 ];
 ---
 
 <BaseLayout
 	title="Festivals | Dumaguete City Heritage Guide"
-	description="Discover Sandurot Festival and Buglasan Festival."
+	description="Discover Sandurot, Buglasan, Kabulakan, and Kasadyaan Festival & Pinaskuhan."
 >
 	<section class="mx-auto max-w-5xl px-6 py-12">
 		<p class="text-sm uppercase tracking-widest text-maroon">Culture &amp; community</p>
 		<h1 class="mt-2 text-4xl sm:text-5xl">Festivals</h1>
 		<div class="mt-8 grid gap-4 sm:grid-cols-2">
-			{festivals.map(([name, description]) => (
+			{festivals.map(({ name, description, image, imageAlt }) => (
 				<article class="rounded border border-ink/15 bg-surface p-6">
 					<h2 class="text-2xl text-maroon">{name}</h2>
 					<p class="mt-3 text-muted">{description}</p>
+					{image && (
+						<img
+							src={image}
+							alt={imageAlt ?? ""}
+							loading="lazy"
+							class="mt-5 aspect-video w-full rounded object-cover"
+						/>
+					)}
 				</article>
 			))}
 		</div>

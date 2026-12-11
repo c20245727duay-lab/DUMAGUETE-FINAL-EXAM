@@ -41,6 +41,18 @@ const festivals = [
 		image: "/buglasan-festival.png",
 		imageAlt: "Colorful dance performers at Buglasan Festival in Negros Oriental",
 	},
+	{
+		name: "Kabulakan Festival",
+		description: "A floral and cultural celebration rooted in the Flores de Mayo tradition.",
+		image: "/kabulakan-festival.png",
+		imageAlt: "Dancers in colorful floral costumes at Kabulakan Festival",
+	},
+	{
+		name: "Kasadyaan Festival & Pinaskuhan",
+		description: "Holiday and founder's week celebrations in December in Dumaguete City featuring parades, lanterns, and choral competitions.",
+		image: "/kasadyaan-pinaskuhan.png",
+		imageAlt: "Performers parade in colorful costumes at Kasadyaan Festival",
+	},
 ];
 ---
 
@@ -48,22 +60,22 @@ const festivals = [
 	title="Dumaguete City Heritage Guide"
 	description="Explore the landmarks, festivals, and heritage of Dumaguete City, Negros Oriental."
 >
-	<section class="relative isolate overflow-hidden bg-ink px-6 py-16 text-cream sm:py-24">
+	<section class="relative isolate overflow-hidden bg-cream px-6 py-16 text-ink dark:bg-[#1b1a18] dark:text-[#f3ead7] sm:py-24">
 		<img
 			src="/rizal-boulevard.png"
 			alt=""
 			aria-hidden="true"
-			class="absolute inset-0 z-0 size-full object-cover object-[center_55%]"
+			class="absolute inset-0 z-0 size-full object-cover object-[center_55%] brightness-[1.08] saturate-[0.9] dark:brightness-[0.55]"
 		/>
-		<div class="absolute inset-0 z-0 bg-gradient-to-r from-ink/80 via-ink/60 to-maroon/45"></div>
+		<div class="absolute inset-0 z-0 bg-gradient-to-r from-cream/80 via-cream/55 to-maroon/20 dark:from-[#1b1a18]/80 dark:via-[#1b1a18]/60 dark:to-[#681b32]/45"></div>
 		<div class="relative z-10 mx-auto max-w-5xl">
-			<p class="text-sm uppercase tracking-widest text-gold">Negros Oriental · Philippines</p>
+			<p class="text-sm uppercase tracking-widest text-maroon dark:text-[#d1b16c]">Negros Oriental · Philippines</p>
 			<h1 class="mt-4 max-w-3xl text-5xl leading-tight sm:text-7xl">Dumaguete City</h1>
 			<p class="mt-4 text-xl">City of Gentle People &amp; Silliman Heritage Guide</p>
-			<p class="mt-6 max-w-xl leading-7 text-cream/80">
+			<p class="mt-6 max-w-xl leading-7 text-muted dark:text-[#f3ead7]/90">
 				Discover the city's waterfront, historic landmarks, and local celebrations.
 			</p>
-			<a href="#landmarks" class="mt-8 inline-block rounded bg-gold px-5 py-3 font-semibold text-ink no-underline hover:opacity-90">
+			<a href="#landmarks" class="mt-8 inline-block rounded bg-[#c09a50] px-5 py-3 font-semibold text-[#1b1a18] no-underline hover:opacity-90">
 				Explore landmarks
 			</a>
 		</div>
@@ -78,7 +90,7 @@ const festivals = [
 			</a>
 			<a href="#festivals" class="rounded border border-ink/15 bg-surface p-6 no-underline hover:border-maroon">
 				<h3 class="text-2xl text-maroon">Festivals</h3>
-				<p class="mt-2 text-muted">Learn about Sandurot and Buglasan.</p>
+				<p class="mt-2 text-muted">Learn about Sandurot, Buglasan, Kabulakan, and Kasadyaan &amp; Pinaskuhan.</p>
 			</a>
 			<a href="#city-guide" class="rounded border border-ink/15 bg-surface p-6 no-underline hover:border-maroon">
 				<h3 class="text-2xl text-maroon">City guide</h3>

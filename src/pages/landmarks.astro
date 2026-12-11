@@ -7,24 +7,28 @@ const landmarks = [
 		description: "A waterfront promenade with views of the bay.",
 		image: "/rizal-boulevard-landmark.png",
 		imageAlt: "Tree-lined promenade along the waterfront at Rizal Boulevard",
+		mapUrl: "https://www.google.com/maps/search/?api=1&query=Rizal+Boulevard+Dumaguete+City",
 	},
 	{
 		name: "Silliman Hall",
 		description: "A heritage landmark on the Silliman University campus.",
 		image: "/silliman-hall.png",
 		imageAlt: "Historic Silliman Hall building at Silliman University",
+		mapUrl: "https://www.google.com/maps/search/?api=1&query=Silliman+Hall+Dumaguete+City",
 	},
 	{
 		name: "Belfry Watchtower",
 		description: "A historic stone watchtower in the city center.",
 		image: "/belfry-watchtower.png",
 		imageAlt: "Historic stone Belfry Watchtower in Dumaguete City",
+		mapUrl: "https://www.google.com/maps/search/?api=1&query=Belfry+Watchtower+Dumaguete+City",
 	},
 	{
 		name: "St. Catherine Cathedral",
 		description: "A landmark church beside the old belfry.",
 		image: "/st-catherine-cathedral.png",
 		imageAlt: "Facade of St. Catherine Cathedral in Dumaguete City",
+		mapUrl: "https://www.google.com/maps/search/?api=1&query=St+Catherine+Cathedral+Dumaguete+City",
 	},
 ];
 ---
@@ -50,6 +54,14 @@ const landmarks = [
 							class="mt-5 aspect-video w-full rounded object-cover"
 						/>
 					)}
+					<a
+						href={landmark.mapUrl}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mt-4 inline-block font-semibold text-maroon underline"
+					>
+						Find on Map
+					</a>
 				</article>
 			))}
 		</div>
