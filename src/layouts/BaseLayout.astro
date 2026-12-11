@@ -19,6 +19,13 @@ const { title, description } = Astro.props;
 		<meta name="description" content={description} />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<title>{title}</title>
+		<script is:inline>
+			const savedTheme = localStorage.getItem("dumaguete-theme");
+			const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+			if (savedTheme === "dark" || (savedTheme === null && prefersDark)) {
+				document.documentElement.classList.add("dark");
+			}
+		</script>
 	</head>
 	<body class="flex flex-col">
 		<Header />
