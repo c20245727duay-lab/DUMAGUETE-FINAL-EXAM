@@ -172,4 +172,66 @@ const festivals = [
 			</a>
 		</div>
 	</section>
+
+	<section id="contact" class="reveal scroll-mt-24 border-t border-ink/10">
+		<div class="mx-auto max-w-3xl px-6 py-14">
+			<p class="text-sm uppercase tracking-widest text-maroon">Get in touch</p>
+			<h2 class="mt-2 text-3xl sm:text-4xl">Contact</h2>
+			<p class="mt-4 leading-7 text-muted">
+				Send Dumaguete City visitor information, travel questions, or heritage guide feedback.
+			</p>
+			<form id="home-contact-form" class="mt-8 space-y-5 rounded border border-ink/15 bg-surface p-6">
+				<div>
+					<label for="home-name" class="mb-2 block font-semibold text-ink">Name</label>
+					<input
+						id="home-name"
+						name="name"
+						type="text"
+						required
+						class="w-full rounded border border-ink/20 bg-cream px-4 py-3 text-ink outline-none focus:border-maroon"
+					/>
+				</div>
+				<div>
+					<label for="home-email" class="mb-2 block font-semibold text-ink">Email</label>
+					<input
+						id="home-email"
+						name="email"
+						type="email"
+						required
+						class="w-full rounded border border-ink/20 bg-cream px-4 py-3 text-ink outline-none focus:border-maroon"
+					/>
+				</div>
+				<div>
+					<label for="home-message" class="mb-2 block font-semibold text-ink">Message</label>
+					<textarea
+						id="home-message"
+						name="message"
+						rows="5"
+						required
+						class="w-full resize-y rounded border border-ink/20 bg-cream px-4 py-3 text-ink outline-none focus:border-maroon"
+					></textarea>
+				</div>
+				<button
+					type="submit"
+					class="inline-block rounded bg-maroon px-5 py-3 font-semibold text-cream no-underline hover:opacity-90"
+				>
+					Send Message
+				</button>
+				<p id="home-contact-status" class="text-sm text-muted" role="status" aria-live="polite"></p>
+			</form>
+		</div>
+	</section>
+
+	<script>
+		const homeContactForm = document.querySelector<HTMLFormElement>("#home-contact-form");
+		const homeContactStatus = document.querySelector<HTMLElement>("#home-contact-status");
+
+		if (homeContactForm instanceof HTMLFormElement && homeContactStatus instanceof HTMLElement) {
+			homeContactForm.addEventListener("submit", (event) => {
+				event.preventDefault();
+				homeContactStatus.textContent = "Thank you. Your message has been prepared.";
+				homeContactForm.reset();
+			});
+		}
+	</script>
 </BaseLayout>
