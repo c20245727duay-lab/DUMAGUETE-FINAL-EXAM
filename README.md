@@ -25,6 +25,16 @@ npm run dev
 npm run build
 ```
 
+## Contact email setup
+
+Copy `.env.example` to `.env`, then set:
+
+- `RESEND_API_KEY` — API key from Resend
+- `RESEND_FROM_EMAIL` — verified Resend sender address
+- `CONTACT_TO_EMAIL` — destination address for contact submissions
+
+Add the same variables in the Vercel project environment settings before deploying.
+
 ## Pages
 
 - `/` — Home

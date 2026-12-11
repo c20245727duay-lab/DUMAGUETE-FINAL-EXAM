@@ -227,10 +227,41 @@ const festivals = [
 		const homeContactStatus = document.querySelector<HTMLElement>("#home-contact-status");
 
 		if (homeContactForm instanceof HTMLFormElement && homeContactStatus instanceof HTMLElement) {
-			homeContactForm.addEventListener("submit", (event) => {
+			homeContactForm.addEventListener("submit", async (event) => {
 				event.preventDefault();
-				homeContactStatus.textContent = "Thank you. Your message has been prepared.";
-				homeContactForm.reset();
+				const submitButton = homeContactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+				if (submitButton) {
+					submitButton.disabled = true;
+					submitButton.textContent = "Sending...";
+				}
+
+				try {
+					const formData = new FormData(homeContactForm);
+					const response = await fetch("/api/contact", {
+						method: "POST",
+						headers: { "Content-Type": "application/json" },
+						body: JSON.stringify({
+							name: formData.get("name"),
+							email: formData.get("email"),
+							message: formData.get("message"),
+						}),
+					});
+					const result = await response.json();
+
+					if (!response.ok) {
+						throw new Error(result.error || "The message could not be sent.");
+					}
+
+					homeContactStatus.textContent = "Thank you. Your message was sent.";
+					homeContactForm.reset();
+				} catch (error) {
+					homeContactStatus.textContent = error instanceof Error ? error.message : "The message could not be sent.";
+				} finally {
+					if (submitButton) {
+						submitButton.disabled = false;
+						submitButton.textContent = "Send Message";
+					}
+				}
 			});
 		}
 	</script>
