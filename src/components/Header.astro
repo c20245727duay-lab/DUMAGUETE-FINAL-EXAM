@@ -1,0 +1,29 @@
+---
+const links = [
+	{ href: "/", label: "Home" },
+	{ href: "/landmarks/", label: "Landmarks" },
+	{ href: "/festivals/", label: "Festivals" },
+	{ href: "/guide/", label: "City guide" },
+];
+const currentPath = Astro.url.pathname;
+---
+
+<header class="border-b border-ink/15">
+	<div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+		<a href="/" class="font-display text-xl text-maroon no-underline">Dumaguete Guide</a>
+		<nav aria-label="Main navigation" class="flex flex-wrap gap-4 text-sm">
+			{links.map(({ href, label }) => (
+				<a
+					href={href}
+					aria-current={currentPath === href ? "page" : undefined}
+					class:list={[
+						"no-underline hover:text-maroon",
+						currentPath === href ? "font-bold text-maroon" : "text-ink",
+					]}
+				>
+					{label}
+				</a>
+			))}
+		</nav>
+	</div>
+</header>
