@@ -1,0 +1,73 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+	title="Contact | Dumaguete City Heritage Guide"
+	description="Visitor information and guidance for Dumaguete City."
+>
+	<section data-page-header class="mx-auto max-w-3xl px-6 py-12">
+		<p class="text-sm uppercase tracking-widest text-maroon">Get in touch</p>
+		<h1 class="mt-2 text-4xl sm:text-5xl">Contact</h1>
+		<p class="mt-5 leading-7 text-muted">
+			For visitor information and help planning a trip to Dumaguete City, use the city guide
+			and confirm schedules with official local announcements.
+		</p>
+
+		<div class="reveal mt-8 rounded border border-ink/15 bg-surface p-6">
+			<h2 class="text-2xl text-maroon">Send a Message</h2>
+			<form id="contact-form" class="mt-5 space-y-5">
+				<div>
+					<label for="name" class="mb-2 block font-semibold text-ink">Name</label>
+					<input
+						id="name"
+						name="name"
+						type="text"
+						required
+						class="w-full rounded border border-ink/20 bg-cream px-4 py-3 text-ink outline-none focus:border-maroon"
+					/>
+				</div>
+				<div>
+					<label for="email" class="mb-2 block font-semibold text-ink">Email</label>
+					<input
+						id="email"
+						name="email"
+						type="email"
+						required
+						class="w-full rounded border border-ink/20 bg-cream px-4 py-3 text-ink outline-none focus:border-maroon"
+					/>
+				</div>
+				<div>
+					<label for="message" class="mb-2 block font-semibold text-ink">Message</label>
+					<textarea
+						id="message"
+						name="message"
+						rows="5"
+						required
+						class="w-full resize-y rounded border border-ink/20 bg-cream px-4 py-3 text-ink outline-none focus:border-maroon"
+					></textarea>
+				</div>
+				<button
+					type="submit"
+					class="inline-block rounded bg-maroon px-5 py-3 font-semibold text-cream hover:opacity-90"
+				>
+					Send Message
+				</button>
+				<p id="contact-status" class="text-sm text-muted" role="status" aria-live="polite"></p>
+			</form>
+		</div>
+	</section>
+
+	<script>
+		const form = document.querySelector<HTMLFormElement>("#contact-form");
+		const status = document.querySelector<HTMLElement>("#contact-status");
+
+		if (form instanceof HTMLFormElement && status instanceof HTMLElement) {
+			form.addEventListener("submit", (event) => {
+				event.preventDefault();
+				status.textContent = "Thank you. Your message has been prepared.";
+				form.reset();
+			});
+		}
+	</script>
+</BaseLayout>
