@@ -2,67 +2,39 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<BaseLayout title="Dumaguete Heritage Guide" description="A simple guide to Dumaguete City, its heritage landmarks, and local festivals.">
-	<section id="home" class="scroll-mt-20 bg-maroon px-6 py-16 text-cream sm:py-24">
+<BaseLayout
+	title="Dumaguete City Heritage Guide"
+	description="Explore the landmarks, festivals, and heritage of Dumaguete City, Negros Oriental."
+>
+	<section class="bg-maroon px-6 py-16 text-cream sm:py-24">
 		<div class="mx-auto max-w-5xl">
 			<p class="text-sm uppercase tracking-widest text-gold">Negros Oriental · Philippines</p>
 			<h1 class="mt-4 max-w-3xl text-5xl leading-tight sm:text-7xl">Dumaguete City</h1>
 			<p class="mt-4 text-xl">City of Gentle People &amp; Silliman Heritage Guide</p>
-			<p class="mt-6 max-w-xl leading-7 text-cream/80">Discover the city's waterfront, heritage landmarks, and celebrations.</p>
-			<a href="/#landmarks" class="mt-8 inline-block rounded bg-gold px-5 py-3 font-semibold text-ink no-underline hover:opacity-90">Explore landmarks</a>
+			<p class="mt-6 max-w-xl leading-7 text-cream/80">
+				Discover the city's waterfront, historic landmarks, and local celebrations.
+			</p>
+			<a href="/landmarks/" class="mt-8 inline-block rounded bg-gold px-5 py-3 font-semibold text-ink no-underline hover:opacity-90">
+				Explore landmarks
+			</a>
 		</div>
 	</section>
 
-	<section id="landmarks" class="mx-auto max-w-5xl scroll-mt-20 px-6 py-14">
-		<p class="text-sm uppercase tracking-widest text-maroon">Explore the city</p>
-		<h2 class="mt-2 text-3xl">Landmarks</h2>
-		<div class="mt-6 grid gap-4 sm:grid-cols-2">
-			<article class="rounded border border-ink/15 bg-surface p-6">
-				<h3 class="text-2xl text-maroon">Rizal Boulevard</h3>
-				<p class="mt-2 text-muted">A waterfront promenade with views of the bay.</p>
-			</article>
-			<article class="rounded border border-ink/15 bg-surface p-6">
-				<h3 class="text-2xl text-maroon">Silliman Hall</h3>
-				<p class="mt-2 text-muted">A heritage landmark on the Silliman University campus.</p>
-			</article>
-			<article class="rounded border border-ink/15 bg-surface p-6">
-				<h3 class="text-2xl text-maroon">Belfry Watchtower</h3>
-				<p class="mt-2 text-muted">A historic stone watchtower in the city center.</p>
-			</article>
-			<article class="rounded border border-ink/15 bg-surface p-6">
-				<h3 class="text-2xl text-maroon">St. Catherine Cathedral</h3>
-				<p class="mt-2 text-muted">A landmark church beside the old belfry.</p>
-			</article>
+	<section class="mx-auto max-w-5xl px-6 py-14">
+		<h2 class="text-3xl">Start exploring</h2>
+		<div class="mt-6 grid gap-4 sm:grid-cols-3">
+			<a href="/landmarks/" class="rounded border border-ink/15 bg-surface p-6 no-underline hover:border-maroon">
+				<h3 class="text-2xl text-maroon">Landmarks</h3>
+				<p class="mt-2 text-muted">Explore the city's waterfront, heritage hall, belfry, and cathedral.</p>
+			</a>
+			<a href="/festivals/" class="rounded border border-ink/15 bg-surface p-6 no-underline hover:border-maroon">
+				<h3 class="text-2xl text-maroon">Festivals</h3>
+				<p class="mt-2 text-muted">Learn about Sandurot and Buglasan.</p>
+			</a>
+			<a href="/guide/" class="rounded border border-ink/15 bg-surface p-6 no-underline hover:border-maroon">
+				<h3 class="text-2xl text-maroon">City guide</h3>
+				<p class="mt-2 text-muted">Plan a simple heritage walk and get visitor tips.</p>
+			</a>
 		</div>
-	</section>
-
-	<section id="festivals" class="scroll-mt-20 bg-gold/15 px-6 py-14">
-		<div class="mx-auto max-w-5xl">
-			<p class="text-sm uppercase tracking-widest text-maroon">Culture &amp; community</p>
-			<h2 class="mt-2 text-3xl">Festivals</h2>
-			<div class="mt-6 grid gap-4 sm:grid-cols-2">
-				<article class="rounded border border-ink/15 bg-surface p-6">
-					<h3 class="text-2xl text-maroon">Sandurot Festival</h3>
-					<p class="mt-3 text-muted">A Dumaguete celebration of the city's culture and welcoming spirit.</p>
-				</article>
-				<article class="rounded border border-ink/15 bg-surface p-6">
-					<h3 class="text-2xl text-maroon">Buglasan Festival</h3>
-					<p class="mt-3 text-muted">A provincial celebration of Negros Oriental's communities and traditions.</p>
-				</article>
-			</div>
-			<p class="mt-5 text-sm text-muted">Festival dates and events can change each year. Check official local announcements before visiting.</p>
-		</div>
-	</section>
-
-	<section id="guide" class="mx-auto max-w-5xl scroll-mt-20 px-6 py-14">
-		<p class="text-sm uppercase tracking-widest text-maroon">Plan your visit</p>
-		<h2 class="mt-2 text-3xl">Silliman Heritage Guide</h2>
-		<p class="mt-5 max-w-3xl leading-7 text-muted">Start along Rizal Boulevard, visit Silliman Hall, then explore the Belfry Watchtower and St. Catherine Cathedral in the city center.</p>
-		<ul class="mt-6 list-disc space-y-2 pl-5 text-muted">
-			<li>Check campus and church access before you go.</li>
-			<li>Wear comfortable shoes and bring water.</li>
-			<li>Confirm festival dates with local announcements.</li>
-		</ul>
-		<a href="/#home" class="mt-8 inline-block text-sm font-semibold text-maroon hover:text-ink">Back to top ↑</a>
 	</section>
 </BaseLayout>

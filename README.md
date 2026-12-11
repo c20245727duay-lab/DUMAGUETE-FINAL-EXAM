@@ -1,6 +1,11 @@
-# Dumaguete Heritage Guide
+# Dumaguete City Heritage Guide
 
-A simple one-page scrolling guide to Dumaguete City, Negros Oriental, built with Astro and Tailwind CSS v4.
+A four-page visitor guide to Dumaguete City, Negros Oriental, built with Astro and Tailwind CSS v4.
+
+## Requirements
+
+- Node.js 22.23.4 or newer
+- npm
 
 ## Run locally
 
@@ -9,6 +14,15 @@ npm install
 npm run dev
 ```
 
-Run `npm run build` to create the production site.
+## Build
 
-Sections: Home, Landmarks, Festivals, and City Guide.
+```sh
+npm run build
+```
+
+## Pages
+
+- `/` — Home
+- `/landmarks/` — Rizal Boulevard, Silliman Hall, Belfry Watchtower, and St. Catherine Cathedral
+- `/festivals/` — Sandurot Festival and Buglasan Festival
+- `/guide/` — Silliman heritage guide and visitor notes

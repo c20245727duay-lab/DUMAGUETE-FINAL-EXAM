@@ -1,15 +1,16 @@
 ---
 const links = [
-	{ href: "/#home", label: "Home" },
-	{ href: "/#landmarks", label: "Landmarks" },
-	{ href: "/#festivals", label: "Festivals" },
-	{ href: "/#guide", label: "Visit" },
+	{ href: "/", label: "Home" },
+	{ href: "/landmarks/", label: "Landmarks" },
+	{ href: "/festivals/", label: "Festivals" },
+	{ href: "/guide/", label: "City guide" },
 ];
+const currentPath = Astro.url.pathname;
 ---
 
 <header class="sticky top-0 z-10 border-b border-white/10 bg-[#101b16]">
 	<div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-5 py-3 sm:px-6">
-		<a href="/#home" class="flex items-center gap-2.5 no-underline" aria-label="Dumaguete City home">
+		<a href="/" class="flex items-center gap-2.5 no-underline" aria-label="Dumaguete City home">
 			<span class="grid size-9 shrink-0 place-items-center rounded-xl bg-[#214936]">
 				<svg viewBox="0 0 36 36" fill="none" aria-hidden="true" class="size-7">
 					<circle cx="26" cy="8" r="2.2" fill="#d6b363" />
@@ -25,9 +26,16 @@ const links = [
 			</span>
 		</a>
 		<div class="flex flex-wrap items-center gap-4">
-			<nav aria-label="Main navigation" class="flex flex-wrap gap-4 text-sm">
+			<nav aria-label="Main navigation" class="flex flex-wrap gap-3 text-xs sm:gap-4 sm:text-sm">
 				{links.map(({ href, label }) => (
-					<a href={href} class="text-[#e5ece6] no-underline hover:text-[#d6b363]">
+					<a
+						href={href}
+						aria-current={currentPath === href ? "page" : undefined}
+						class:list={[
+							"no-underline hover:text-[#d6b363]",
+							currentPath === href ? "font-bold text-[#d6b363]" : "text-[#e5ece6]",
+						]}
+					>
 						{label}
 					</a>
 				))}
@@ -35,7 +43,7 @@ const links = [
 			<button
 				id="theme-toggle"
 				type="button"
-				class="grid size-12 place-items-center rounded-full border-2 border-[#386b51] bg-[#fffefa] p-1 text-[#73756c] transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-maroon"
+				class="grid size-12 place-items-center rounded-full border-2 border-[#386b51] bg-[#fffefa] p-1 text-[#73756c] transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
 				aria-label="Switch to dark mode"
 				aria-pressed="false"
 			>
@@ -65,7 +73,7 @@ const links = [
 		throw new Error("Theme toggle icons were not found.");
 	}
 
-	const syncToggleLabel = () => {
+	const syncToggleState = () => {
 		const isDark = document.documentElement.classList.contains("dark");
 		toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
 		toggle.setAttribute("aria-pressed", String(isDark));
@@ -73,10 +81,10 @@ const links = [
 		moonIcon.classList.toggle("hidden", !isDark);
 	};
 
-	syncToggleLabel();
+	syncToggleState();
 	toggle.addEventListener("click", () => {
 		const isDark = document.documentElement.classList.toggle("dark");
 		localStorage.setItem("dumaguete-theme", isDark ? "dark" : "light");
-		syncToggleLabel();
+		syncToggleState();
 	});
 </script>
