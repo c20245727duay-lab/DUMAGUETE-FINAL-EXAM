@@ -29,10 +29,18 @@ const { title, description } = Astro.props;
 		</script>
 	</head>
 	<body class="flex min-h-screen flex-col">
+		<div
+			id="scroll-progress"
+			aria-hidden="true"
+			class="fixed inset-x-0 top-0 z-50 h-1 origin-left scale-x-0 bg-gold"
+		></div>
 		<Header />
 		<main class="flex-1">
 			<slot />
 		</main>
 		<Footer />
+		<script>
+			import "../scripts/animations.js";
+		</script>
 	</body>
 </html>
