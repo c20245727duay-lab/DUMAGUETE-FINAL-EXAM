@@ -217,16 +217,43 @@ const festivals = [
 				>
 					Send Message
 				</button>
-				<p id="home-contact-status" class="text-sm text-muted" role="status" aria-live="polite"></p>
+				<p id="home-contact-status" class="min-h-5 text-sm text-muted" role="status" aria-live="polite"></p>
 			</form>
+
+			<div id="home-contact-success" class="mt-8 hidden rounded border border-ink/15 bg-surface px-6 py-10 text-center" role="status" aria-live="polite">
+				<div class="mx-auto grid size-16 place-items-center rounded-full border-2 border-gold bg-gold/10 text-maroon">
+					<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" class="size-8">
+						<path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+				</div>
+				<p class="mt-5 text-sm font-bold uppercase tracking-[.18em] text-gold">Message received</p>
+				<h3 class="mt-2 text-3xl text-maroon">Thank you!</h3>
+				<p class="mx-auto mt-3 max-w-md leading-7 text-muted">
+					Your message was sent successfully. We appreciate you taking the time to get in touch.
+				</p>
+				<button
+					id="home-contact-another"
+					type="button"
+					class="mt-6 rounded border border-maroon px-5 py-3 font-semibold text-maroon transition hover:bg-maroon hover:text-cream"
+				>
+					Send another message
+				</button>
+			</div>
 		</div>
 	</section>
 
 	<script>
 		const homeContactForm = document.querySelector<HTMLFormElement>("#home-contact-form");
 		const homeContactStatus = document.querySelector<HTMLElement>("#home-contact-status");
+		const homeContactSuccess = document.querySelector<HTMLElement>("#home-contact-success");
+		const homeContactAnother = document.querySelector<HTMLButtonElement>("#home-contact-another");
 
-		if (homeContactForm instanceof HTMLFormElement && homeContactStatus instanceof HTMLElement) {
+		if (
+			homeContactForm instanceof HTMLFormElement &&
+			homeContactStatus instanceof HTMLElement &&
+			homeContactSuccess instanceof HTMLElement &&
+			homeContactAnother instanceof HTMLButtonElement
+		) {
 			homeContactForm.addEventListener("submit", async (event) => {
 				event.preventDefault();
 				const submitButton = homeContactForm.querySelector<HTMLButtonElement>('button[type="submit"]');
@@ -234,6 +261,9 @@ const festivals = [
 					submitButton.disabled = true;
 					submitButton.textContent = "Sending...";
 				}
+				homeContactStatus.classList.remove("text-maroon", "dark:text-[#d1b16c]");
+				homeContactStatus.classList.add("text-muted");
+				homeContactStatus.textContent = "";
 
 				try {
 					const formData = new FormData(homeContactForm);
@@ -252,16 +282,25 @@ const festivals = [
 						throw new Error(result.error || "The message could not be sent.");
 					}
 
-					homeContactStatus.textContent = "Thank you. Your message was sent.";
 					homeContactForm.reset();
+					homeContactForm.classList.add("hidden");
+					homeContactSuccess.classList.remove("hidden");
 				} catch (error) {
 					homeContactStatus.textContent = error instanceof Error ? error.message : "The message could not be sent.";
+					homeContactStatus.classList.remove("text-muted");
+					homeContactStatus.classList.add("text-maroon", "dark:text-[#d1b16c]");
 				} finally {
 					if (submitButton) {
 						submitButton.disabled = false;
 						submitButton.textContent = "Send Message";
 					}
 				}
+			});
+
+			homeContactAnother.addEventListener("click", () => {
+				homeContactSuccess.classList.add("hidden");
+				homeContactForm.classList.remove("hidden");
+				homeContactStatus.textContent = "";
 			});
 		}
 	</script>
