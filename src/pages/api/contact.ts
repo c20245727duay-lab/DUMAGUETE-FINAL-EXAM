@@ -130,8 +130,11 @@ export const POST: APIRoute = async ({ request }) => {
 		});
 
 		if (error) {
+			console.error("Resend contact delivery failed:", error);
 			return new Response(
-				JSON.stringify({ error: "The message could not be sent." }),
+				JSON.stringify({
+					error: error.message || "The email service rejected the message.",
+				}),
 				{ status: 502, headers: { "Content-Type": "application/json" } },
 			);
 		}
@@ -140,7 +143,8 @@ export const POST: APIRoute = async ({ request }) => {
 			JSON.stringify({ success: true }),
 			{ status: 200, headers: { "Content-Type": "application/json" } },
 		);
-	} catch {
+	} catch (error) {
+		console.error("Contact request failed:", error);
 		return new Response(
 			JSON.stringify({ error: "The message could not be sent." }),
 			{ status: 500, headers: { "Content-Type": "application/json" } },
