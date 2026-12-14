@@ -146,7 +146,9 @@ export const POST: APIRoute = async ({ request }) => {
 	} catch (error) {
 		console.error("Contact request failed:", error);
 		return new Response(
-			JSON.stringify({ error: "The message could not be sent." }),
+			JSON.stringify({
+				error: error instanceof Error ? error.message : "The message could not be sent.",
+			}),
 			{ status: 500, headers: { "Content-Type": "application/json" } },
 		);
 	}
